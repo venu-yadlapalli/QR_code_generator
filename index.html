@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Code Generator App</title>
+  <!-- Google Fonts for modern Web App UI -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  <!-- QRCode.js CDN Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+  <!-- App Header Navigation Bar -->
+  <header class="app-navbar">
+    <div class="nav-container">
+      <div class="brand">
+        <span class="brand-icon">⚡</span>
+        <span class="brand-title">QR CODE GENERATOR</span>
+        <span class="app-tag">WEB APP</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Web App Body Container -->
+  <main class="app-body">
+    <div class="app-layout">
+      
+      <!-- Left Panel: Generator Controls -->
+      <section class="card control-panel">
+        <div class="card-header">
+          <h2>Generate QR Code</h2>
+          <p>Create instant, high-quality scannable QR codes</p>
+        </div>
+
+        <!-- Input Type Tabs -->
+        <div class="tab-bar">
+          <button type="button" class="tab-btn active" id="tab-url">🌐 Website Link</button>
+          <button type="button" class="tab-btn" id="tab-text">📝 Plain Text</button>
+        </div>
+
+        <!-- Input Field Container -->
+        <div class="input-section">
+          <label id="input-label" for="qr-input">Enter Website URL</label>
+          <div class="input-box">
+            <span class="input-prefix" id="input-prefix">https://</span>
+            <input type="text" id="qr-input" placeholder="google.com or enter URL" autocomplete="off">
+          </div>
+          <p id="error-msg" class="error-msg"></p>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="button-row">
+          <button type="button" id="generate-btn" class="btn btn-primary">
+            <span>✨ GENERATE QR CODE</span>
+          </button>
+          <button type="button" id="clear-btn" class="btn btn-secondary">
+            <span>🗑️ CLEAR</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Right Panel: Live QR Code Preview -->
+      <section class="card preview-panel">
+        <div class="card-header">
+          <h2>Live Preview</h2>
+          <p>Scan with your smartphone camera</p>
+        </div>
+
+        <!-- QR Display Container -->
+        <div class="preview-box">
+          <!-- Initial Empty State -->
+          <div id="empty-state" class="empty-state">
+            <div class="qr-icon-placeholder">📱</div>
+            <p>Your generated QR code will appear here</p>
+          </div>
+
+          <!-- Generated QR Code Container -->
+          <div id="qrcode-wrapper" class="qrcode-wrapper hidden">
+            <div id="qrcode"></div>
+          </div>
+        </div>
+
+        <!-- Download Action Button -->
+        <div id="download-box" class="download-box hidden">
+          <button type="button" id="download-btn" class="btn btn-download">
+            📥 Download QR Code Image
+          </button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- App Footer -->
+  <footer class="app-footer">
+    <p>Client-side Web Application • Fast & Secure • Scannable on all Mobile Devices</p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
